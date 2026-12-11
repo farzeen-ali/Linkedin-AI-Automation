@@ -1,0 +1,262 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1gCF9pctXGaEBClZlRj9krCFvdvonz9nsC1_tvsKNI08",
+          "mode": "list",
+          "cachedResultName": "Linkedin Topics",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gCF9pctXGaEBClZlRj9krCFvdvonz9nsC1_tvsKNI08/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gCF9pctXGaEBClZlRj9krCFvdvonz9nsC1_tvsKNI08/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "274f4bf9-7db7-4104-acfe-cd5cf9a65b10",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "bbTvB13naJQyIfht",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an expert LinkedIn Ghostwriter and B2B Content Strategist. Write a high-engagement, authoritative LinkedIn post based on the given topic.\n\nRules:\n- Start with a sharp, curiosity-driven hook in the first 2 lines (before the \"See more\" fold).\n- Use plenty of white space: write short, punchy 1-2 line paragraphs and bullet points for easy skimming.\n- Tone should be insightful, practical, and conversational—like an industry practitioner sharing real value, avoiding buzzwords or cheesy motivational fluff.\n- Structure: Hook -> Core Insight/Breakdown -> Actionable Takeaway -> Engaging Question (CTA) to spark comments.\n- Use a maximum of 2-3 clean, minimal emojis or bullet symbols (no clutter).\n- Include 3 to 5 relevant, niche-specific hashtags at the very bottom.\n- Output ONLY the final post text and hashtags—no introductory or concluding remarks."
+            },
+            {
+              "content": "=Topic: {{ $json.Topic }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a5b448b8-3cc2-4a43-a620-bdf8efc802e9",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-image-2",
+          "mode": "list",
+          "cachedResultName": "GPT-IMAGE-2"
+        },
+        "prompt": "=Create a modern, minimalist, high-impact visual representing the professional concept of: {{ $('Google Sheets Trigger').item.json.Topic }}\n\nStyle & Composition:\n- Sleek, high-end 3D isometric illustration or clean editorial studio photography with refined lighting and subtle depth.\n- Sophisticated, calm color palette (deep slate, crisp white, muted navy, or warm neutral tones) suited for a professional LinkedIn feed.\n- Strong central focal point with clean geometric balance and generous negative space.\n- Strictly visual storytelling only—purely graphical elements with zero text, letters, numbers, UI labels, logos, or watermarks anywhere in the frame.\n- Crisp 4K resolution, uncluttered background. ",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        576,
+        0
+      ],
+      "id": "283ab8da-1cce-41e0-ae38-b3aef2b27b7f",
+      "name": "Generate an image",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "D3dJhJx2VV",
+        "text": "={{ $('Message a model').item.json.output[0].content[0].text }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        800,
+        0
+      ],
+      "id": "292af077-ba16-44e5-9d9c-69b386cd572d",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "UO4iIhjqKUBgBrpA",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1gCF9pctXGaEBClZlRj9krCFvdvonz9nsC1_tvsKNI08",
+          "mode": "list",
+          "cachedResultName": "Linkedin Topics",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gCF9pctXGaEBClZlRj9krCFvdvonz9nsC1_tvsKNI08/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gCF9pctXGaEBClZlRj9krCFvdvonz9nsC1_tvsKNI08/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Topic": "={{ $('Google Sheets Trigger').item.json.Topic }}",
+            "Status": "Published"
+          },
+          "matchingColumns": [
+            "Topic"
+          ],
+          "schema": [
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "5617ab73-1a67-4788-a724-2e42bef23a4c",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HfY7wX4fxMY1MNXD",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Generate an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a post": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "22a36a6c949cae4902b00e6df6e83549ffaf3f32e33587b4cfaa0b178557f06d"
+  }
+}
